@@ -1,0 +1,496 @@
+/* =========================================================
+   Vihanga Ranaweera — Portfolio Landing Page
+   Dark poster-style, mobile-first, centered composition
+   ========================================================= */
+
+:root {
+  --color-bg: #080A0E;
+  --color-bg-soft: #111318;
+  --color-card: #26272D;
+  --color-card-border: #3A3B42;
+
+  --color-text: #F3F3F3;
+  --color-text-muted: #B8B8B8;
+  --color-text-soft: #A0A0A0;
+
+  --color-red: #F3272D;
+  --color-red-dark: #C90000;
+  --color-red-shadow: #8B0000;
+
+  --color-pink: #F7E4E6;
+  --color-pink-muted: #E6CBCD;
+
+  --color-white: #FFFFFF;
+  --color-black: #000000;
+
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-sinhala: "Noto Sans Sinhala", "Iskoola Pota", "Nirmala UI", system-ui, sans-serif;
+  --font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
+
+  --shell: 534px;
+}
+
+/* ---------- Reset ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--color-black);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+}
+
+/* ---------- Page shell ---------- */
+.page {
+  width: 100%;
+  min-height: 100vh;
+  background: var(--color-bg);
+  overflow-x: hidden;
+}
+
+.page-inner {
+  width: min(100%, var(--shell));
+  margin-inline: auto;
+  position: relative;
+  background: var(--color-bg);
+  /* subtle side edges so the poster reads as a framed column on wide screens */
+  box-shadow: 0 0 80px rgba(0,0,0,0.9);
+}
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+.header {
+  position: relative;
+  z-index: 30;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: clamp(14px, 4vw, 22px) clamp(16px, 5vw, 30px) 0;
+}
+
+.header-logo-link { display: block; line-height: 0; }
+
+.header-logo {
+  width: clamp(64px, 17vw, 88px);
+  height: auto;
+  /* logo badge is dark; lift it slightly off the pure-black bg */
+  filter: drop-shadow(0 2px 6px rgba(0,0,0,0.6));
+}
+
+.nav {
+  display: flex;
+  gap: clamp(16px, 5.5vw, 34px);
+  align-items: center;
+  padding-top: clamp(10px, 3vw, 18px);
+}
+
+.nav-link {
+  font-family: var(--font-sans);
+  font-size: clamp(11px, 2.5vw, 14px);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: var(--color-text);
+  text-decoration: none;
+  opacity: 0.82;
+  position: relative;
+  padding-bottom: 4px;
+  transition: opacity 0.25s ease, color 0.25s ease;
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0; bottom: 0;
+  width: 100%; height: 2px;
+  background: var(--color-red);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s cubic-bezier(0.22,1,0.36,1);
+}
+.nav-link:hover { opacity: 1; }
+.nav-link:hover::after,
+.nav-link.is-active::after { transform: scaleX(1); }
+.nav-link.is-active { opacity: 1; }
+
+/* =========================================================
+   HERO
+   ========================================================= */
+.hero {
+  position: relative;
+  min-height: clamp(500px, 122vw, 640px);
+  overflow: hidden;
+}
+
+/* math chalkboard background band */
+.hero-math-bg {
+  position: absolute;
+  left: 0; right: 0;
+  top: clamp(150px, 40vw, 220px);
+  height: clamp(280px, 66vw, 360px);
+  z-index: 1;
+  background-image: url("public/images/hero-overlay-bg.png");
+  background-size: cover;
+  background-position: center;
+  opacity: 0.28;
+  filter: grayscale(1) brightness(1.6) contrast(1.1);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 78%, transparent);
+          mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 78%, transparent);
+}
+
+.hero-title {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  top: clamp(6px, 2vw, 18px);
+  width: min(96%, 512px);
+  height: auto;
+  z-index: 3;
+  filter: drop-shadow(0 6px 20px rgba(0,0,0,0.55));
+}
+
+.hero-person {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  top: clamp(112px, 30vw, 168px);
+  width: min(62%, 320px);
+  height: auto;
+  z-index: 5;
+  /* fade the very top so residual hairline blends into the dark title band */
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 7%);
+          mask-image: linear-gradient(to bottom, transparent, #000 7%);
+  filter: drop-shadow(0 18px 40px rgba(0,0,0,0.6));
+}
+
+.hero-signature {
+  position: absolute;
+  right: clamp(22px, 6vw, 40px);
+  bottom: clamp(30px, 8vw, 56px);
+  width: clamp(120px, 30vw, 168px);
+  height: auto;
+  z-index: 6;
+  filter: invert(1) drop-shadow(0 2px 6px rgba(0,0,0,0.5));
+  opacity: 0.95;
+}
+
+/* =========================================================
+   CLASS RANGE
+   ========================================================= */
+.classes {
+  position: relative;
+  padding-top: clamp(24px, 7vw, 48px);
+  overflow: hidden;
+}
+
+.class-visual {
+  position: relative;
+  height: clamp(540px, 118vw, 660px);
+}
+
+/* pale ellipse behind the class teacher */
+.class-ellipse {
+  position: absolute;
+  left: clamp(-60px, -12vw, -30px);
+  top: clamp(70px, 18vw, 120px);
+  width: clamp(300px, 74vw, 400px);
+  height: clamp(300px, 74vw, 400px);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 46%,
+      var(--color-pink) 0%,
+      var(--color-pink) 58%,
+      #2A2224 59%,
+      #221B1D 70%,
+      rgba(34,27,29,0) 72%);
+  z-index: 1;
+}
+
+.class-person {
+  position: absolute;
+  left: clamp(-26px, -6vw, -6px);
+  top: clamp(28px, 8vw, 60px);
+  width: clamp(238px, 56vw, 320px);
+  height: auto;
+  z-index: 4;
+  filter: drop-shadow(0 20px 45px rgba(0,0,0,0.55));
+}
+
+/* grade numbers cluster (right column) */
+.grade-cluster {
+  position: absolute;
+  right: clamp(20px, 6vw, 46px);
+  top: clamp(24px, 6vw, 44px);
+  width: clamp(150px, 38vw, 200px);
+  height: clamp(430px, 96vw, 520px);
+  z-index: 7; /* above the red ribbon so grade 11 stays visible */
+}
+
+.grade {
+  position: absolute;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  color: var(--color-white);
+  line-height: 1;
+  font-size: clamp(46px, 12vw, 68px);
+  text-shadow: 0 3px 14px rgba(0,0,0,0.5);
+}
+.grade-6  { left: 4%;  top: 1%; }
+.grade-7  { left: 40%; top: 12%; }
+.grade-8  { left: 62%; top: 25%; color: #C9C9C9; }
+.grade-9  { left: 74%; top: 37%; }
+.grade-10 { left: 46%; top: 48%; }
+
+.grade-11 {
+  left: 20%;
+  top: 60%;
+  width: clamp(62px, 15.5vw, 82px);
+  height: clamp(62px, 15.5vw, 82px);
+  border-radius: 999px;
+  background: var(--color-red);
+  color: var(--color-white);
+  display: grid;
+  place-items: center;
+  font-size: clamp(29px, 7.2vw, 39px);
+  box-shadow: 0 10px 26px rgba(201,0,0,0.45);
+  z-index: 7; /* stay above the red ribbon */
+}
+
+/* red ribbon (class title) */
+.class-ribbon {
+  position: absolute;
+  left: 0;
+  bottom: clamp(6px, 2vw, 24px);
+  width: clamp(300px, 76vw, 410px);
+  padding: clamp(16px, 4.4vw, 26px) clamp(46px, 12vw, 70px) clamp(22px, 5.6vw, 34px) clamp(26px, 7vw, 40px);
+  background: linear-gradient(135deg, var(--color-red) 0%, #D51419 100%);
+  z-index: 6;
+  clip-path: polygon(0 0, 100% 0, 92% 100%, 0 100%);
+  filter: drop-shadow(0 14px 30px rgba(0,0,0,0.5));
+}
+.ribbon-line { height: auto; }
+.ribbon-sm  { width: clamp(96px, 26vw, 136px); margin-bottom: clamp(6px, 1.6vw, 10px); }
+.ribbon-lg1 { width: clamp(180px, 52vw, 260px); margin-bottom: clamp(4px, 1.2vw, 8px); }
+.ribbon-lg2 { width: clamp(84px, 24vw, 122px); }
+
+.class-description {
+  position: relative;
+  z-index: 8;
+  padding: clamp(26px, 8vw, 44px) clamp(34px, 11vw, 66px) 0;
+  font-family: var(--font-sinhala);
+  font-weight: 500;
+  font-size: clamp(16px, 4vw, 22px);
+  line-height: 1.7;
+  color: var(--color-text);
+}
+.class-description p { margin: 0 0 clamp(14px, 3.4vw, 20px); }
+
+.class-signature {
+  margin-left: auto;
+  margin-right: clamp(26px, 8vw, 46px);
+  margin-top: clamp(6px, 2vw, 14px);
+  width: clamp(120px, 30vw, 168px);
+  height: auto;
+  filter: invert(1) drop-shadow(0 2px 6px rgba(0,0,0,0.5));
+  opacity: 0.95;
+}
+
+/* =========================================================
+   ABOUT TEACHER
+   ========================================================= */
+.about {
+  position: relative;
+  padding-top: clamp(46px, 12vw, 76px);
+  padding-bottom: clamp(56px, 14vw, 88px);
+}
+
+.about-ribbon {
+  position: relative;
+  width: clamp(268px, 70vw, 360px);
+  margin-left: clamp(22px, 6vw, 38px);
+  margin-bottom: clamp(30px, 8vw, 46px);
+  padding: clamp(18px, 4.6vw, 28px) clamp(58px, 15vw, 92px) clamp(24px, 6vw, 34px) clamp(24px, 6vw, 36px);
+  background: linear-gradient(135deg, var(--color-red) 0%, #D51419 100%);
+  clip-path: polygon(0 0, 100% 0, 80% 58%, 100% 100%, 0 100%);
+  filter: drop-shadow(0 14px 30px rgba(0,0,0,0.5));
+}
+.about-ribbon-text {
+  width: clamp(168px, 44vw, 250px);
+  height: auto;
+}
+
+.about-card {
+  width: min(84%, 468px);
+  margin-inline: auto;
+  background: var(--color-card);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 10px;
+  padding: clamp(18px, 5.4vw, 30px);
+  color: #E4E4E4;
+  font-family: var(--font-sinhala);
+  font-weight: 400;
+  font-size: clamp(11px, 2.7vw, 14px);
+  line-height: 1.7;
+  box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+}
+.about-card p { margin: 0 0 clamp(10px, 2.6vw, 15px); }
+.about-card p:last-child { margin-bottom: 0; }
+.about-card strong { color: #FFFFFF; font-weight: 600; }
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+.footer {
+  background: linear-gradient(180deg, var(--color-red-dark) 0%, #A80000 100%);
+  color: var(--color-white);
+  min-height: clamp(150px, 38vw, 205px);
+  display: grid;
+  grid-template-columns: 1fr 2.1fr 1fr;
+  align-items: center;
+  gap: 10px;
+  padding: clamp(22px, 6vw, 32px) clamp(10px, 3vw, 20px);
+}
+
+.footer-nav { display: flex; flex-direction: column; gap: clamp(7px, 2vw, 11px); }
+.footer-nav a {
+  color: var(--color-white);
+  font-family: var(--font-sans);
+  font-size: clamp(11px, 2.6vw, 14px);
+  font-weight: 500;
+  text-decoration: none;
+  opacity: 0.92;
+  transition: opacity 0.2s ease;
+}
+.footer-nav a:hover { opacity: 1; text-decoration: underline; }
+
+.footer-contact { text-align: center; }
+.footer-title {
+  width: min(100%, 250px);
+  height: auto;
+  margin: 0 auto;
+}
+.whatsapp-row {
+  margin-top: clamp(12px, 3vw, 18px);
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(9px, 2.4vw, 13px);
+  color: var(--color-white);
+  text-decoration: none;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: clamp(21px, 5.6vw, 32px);
+  transition: transform 0.2s ease;
+}
+.whatsapp-row:hover { transform: translateY(-1px); }
+.whatsapp-icon {
+  width: clamp(28px, 7vw, 40px);
+  height: clamp(28px, 7vw, 40px);
+  flex: none;
+  display: inline-block;
+  filter: drop-shadow(0 3px 8px rgba(0,0,0,0.3));
+}
+.whatsapp-number { letter-spacing: 0.01em; white-space: nowrap; }
+
+.footer-brand { justify-self: center; }
+.footer-logo {
+  width: clamp(58px, 15vw, 84px);
+  height: auto;
+  filter: drop-shadow(0 2px 8px rgba(0,0,0,0.35));
+}
+
+/* =========================================================
+   SCROLL / LOAD ANIMATIONS
+   ========================================================= */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(26px);
+  transition:
+    opacity 0.85s cubic-bezier(0.22,1,0.36,1),
+    transform 0.85s cubic-bezier(0.22,1,0.36,1);
+  will-change: opacity, transform;
+}
+[data-reveal="title"]   { transform: translate(-50%, 0) scale(0.96); opacity: 0; }
+[data-reveal="person"]  { transform: translate(-50%, 30px); }
+[data-reveal="bg"]      { transform: none; }
+[data-reveal="grade"],
+[data-reveal="grade11"] { transform: translateY(-22px); }
+[data-reveal="ribbon"]  { transform: translateX(-40px); }
+[data-reveal="sign"]    { transform: translateX(28px); }
+
+[data-reveal].in {
+  opacity: 1;
+  transform: none;
+}
+.hero-title[data-reveal].in  { transform: translateX(-50%); opacity: 1; }
+.hero-person[data-reveal].in { transform: translateX(-50%); }
+.hero-signature[data-reveal].in { opacity: 0.95; }
+.class-signature[data-reveal].in { opacity: 0.95; }
+.hero-math-bg[data-reveal].in { opacity: 0.28; }
+.grade-11[data-reveal].in {
+  animation: pop 0.6s cubic-bezier(0.34,1.56,0.64,1) 0.15s both;
+}
+@keyframes pop {
+  0%   { transform: scale(0.4); opacity: 0; }
+  70%  { transform: scale(1.08); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* stagger helpers set via inline transition-delay in JS */
+
+/* =========================================================
+   DESKTOP SCALING — keep the poster centered, not stretched
+   ========================================================= */
+@media (min-width: 768px) {
+  :root { --shell: 600px; }
+  .page { background: #050608; }
+}
+@media (min-width: 1024px) {
+  :root { --shell: 600px; }
+  .page {
+    background:
+      radial-gradient(1200px 600px at 50% -10%, #14161c 0%, #050608 60%);
+    display: flex;
+    justify-content: center;
+    padding-block: 0;
+  }
+  .page-inner { box-shadow: 0 0 120px rgba(0,0,0,0.85); }
+}
+
+/* =========================================================
+   SMALL PHONES
+   ========================================================= */
+@media (max-width: 360px) {
+  .nav { gap: 13px; }
+  .nav-link { font-size: 10px; }
+  .header-logo { width: 58px; }
+  .footer { grid-template-columns: 0.8fr 2.2fr 0.8fr; padding-inline: 8px; }
+  .whatsapp-row { gap: 7px; font-size: 20px; }
+  .footer-logo { width: 54px; }
+}
+
+/* =========================================================
+   REDUCED MOTION
+   ========================================================= */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .hero-title[data-reveal] { transform: translateX(-50%) !important; }
+  .hero-person[data-reveal] { transform: translateX(-50%) !important; }
+  .grade-11[data-reveal] { animation: none !important; }
+  * { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; }
+}
